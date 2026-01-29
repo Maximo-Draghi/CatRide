@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat Ride - Traslado de Gatitxs</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de color y medidas para Figma (1440x1024) */
+        :root {
+            --marron: #8B4513;
+            --amarillo: #FFD700;
+            --negro: #1A1A1A;
+            --gris-claro: #F5F5F5;
+            --gris-medio: #E0E0E0;
+            --blanco: #FFFFFF;
+            
+            /* Medidas para diseño en Figma */
+            --max-width: 1400px; /* Contenedor principal */
+            --header-height: 80px;
+            --card-width: 400px;
+            --card-height: 500px;
+            --button-width: 300px;
+            --button-height: 60px;
+            --icon-size: 32px;
+            --spacing-large: 40px;
+            --spacing-medium: 24px;
+            --spacing-small: 16px;
+            --border-radius: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--gris-claro);
+            color: var(--negro);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--spacing-medium);
+        }
+        
+        /* Header y Navegación */
+        header {
+            background-color: var(--marron);
+            color: var(--amarillo);
+            height: var(--header-height);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-small);
+        }
+        
+        .logo-icon {
+            font-size: 32px;
+            color: var(--amarillo);
+        }
+        
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: var(--spacing-medium);
+        }
+        
+        nav a {
+            color: var(--amarillo);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 18px;
+            padding: 8px 16px;
+            border-radius: var(--border-radius);
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 215, 0, 0.1);
+        }
+        
+        .active {
+            background-color: var(--amarillo);
+            color: var(--marron);
+        }
+        
+        /* Secciones */
+        .section {
+            display: none;
+            padding: var(--spacing-large) 0;
+            min-height: calc(100vh - var(--header-height) - 100px);
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        h2 {
+            font-size: 36px;
+            color: var(--marron);
+            margin-bottom: var(--spacing-medium);
+            text-align: center;
+        }
+        
+        h3 {
+            font-size: 24px;
+            color: var(--marron);
+            margin-bottom: var(--spacing-small);
+        }
+        
+        /* Inicio */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: var(--spacing-large) 0;
+        }
+        
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: var(--spacing-small);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin-bottom: var(--spacing-large);
+            color: var(--negro);
+        }
+        
+        .buttons-container {
+            display: flex;
+            gap: var(--spacing-large);
+            margin-top: var(--spacing-medium);
+        }
+        
+        .btn {
+            width: var(--button-width);
+            height: var(--button-height);
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-small);
+        }
+        
+        .btn-primary {
+            background-color: var(--amarillo);
+            color: var(--marron);
+        }
+        
+        .btn-secondary {
+            background-color: var(--marron);
+            color: var(--amarillo);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Cards */
+        .cards-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: var(--spacing-large);
+            margin-top: var(--spacing-large);
+        }
+        
+        .card {
+            background-color: var(--blanco);
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            width: var(--card-width);
+            height: var(--card-height);
+            padding: var(--spacing-medium);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-icon {
+            font-size: 48px;
+            color: var(--marron);
+            margin-bottom: var(--spacing-medium);
+        }
+        
+        .card h3 {
+            text-align: center;
+            margin-bottom: var(--spacing-small);
+        }
+        
+        .card p {
+            text-align: center;
+            color: var(--negro);
+            flex-grow: 1;
+        }
+        
+        /* Mi Gatitx y Michiconductor */
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--blanco);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-medium);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .form-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-small);
+            margin-bottom: var(--spacing-medium);
+        }
+        
+        .form-header-icon {
+            font-size: 36px;
+            color: var(--marron);
+        }
+        
+        .form-group {
+            margin-bottom: var(--spacing-medium);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: var(--spacing-medium);
+        }
+        
+        .form-column {
+            flex: 1;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--marron);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--gris-medio);
+            border-radius: var(--border-radius);
+            font-family: 'Roboto', sans-serif;
+            font-size: 16px;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--amarillo);
+            outline: none;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-small);
+            margin-bottom: var(--spacing-small);
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            transform: scale(1.2);
+        }
+        
+        /* Viaje */
+        .trip-options {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-large);
+            margin-bottom: var(--spacing-large);
+        }
+        
+        .trip-option {
+            background-color: var(--blanco);
+            border: 3px solid var(--gris-medio);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-medium);
+            width: 300px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .trip-option:hover {
+            border-color: var(--amarillo);
+        }
+        
+        .trip-option.selected {
+            border-color: var(--marron);
+            background-color: rgba(139, 69, 19, 0.05);
+        }
+        
+        .trip-option-icon {
+            font-size: 40px;
+            color: var(--marron);
+            margin-bottom: var(--spacing-small);
+        }
+        
+        .trip-details {
+            background-color: var(--blanco);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-medium);
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--negro);
+            color: var(--amarillo);
+            padding: var(--spacing-medium) 0;
+            text-align: center;
+            margin-top: var(--spacing-large);
+        }
+        
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: var(--spacing-medium);
+        }
+        
+        .social-icon {
+            font-size: 24px;
+            color: var(--amarillo);
+            transition: color 0.3s;
+        }
+        
+        .social-icon:hover {
+            color: var(--blanco);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .form-row {
+                flex-direction: column;
+                gap: var(--spacing-small);
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .trip-options {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                height: auto;
+                padding: var(--spacing-small) 0;
+            }
+            
+            nav ul {
+                margin-top: var(--spacing-small);
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 36px;
+            }
+            
+            .card {
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .footer-container {
+                flex-direction: column;
+                gap: var(--spacing-small);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-paw logo-icon"></i>
+                <h1>Cat Ride</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" id="nav-inicio" class="active">Inicio</a></li>
+                    <li><a href="#" id="nav-mi-gatitx">Mi Gatitx</a></li>
+                    <li><a href="#" id="nav-viaje">Viaje</a></li>
+                    <li><a href="#" id="nav-michiconductor">Michiconductor</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Sección Inicio -->
+    <section id="inicio" class="section active">
+        <div class="container">
+            <div class="hero">
+                <h2>¡Hola, che! ¿Buscás trasladar a tu gatitx?</h2>
+                <p>En Cat Ride te ofrecemos un servicio especializado para el transporte de gatos. Viajes seguros, con conductores verificados y todo el amor que tu minino merece.</p>
+                
+                <div class="buttons-container">
+                    <button class="btn btn-primary" id="btn-registro-usuario">
+                        <i class="fas fa-user-plus"></i> Registrarme como Usuario
+                    </button>
+                    <button class="btn btn-secondary" id="btn-registro-conductor">
+                        <i class="fas fa-car"></i> Quiero ser Michiconductor
+                    </button>
+                </div>
+            </div>
+            
+            <h2>¿Cómo funciona?</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <i class="fas fa-cat card-icon"></i>
+                    <h3>Registrá a tu gatitx</h3>
+                    <p>Contanos sobre tu minino: nombre, edad, temperamento y necesidades especiales. Así vamos a saber cómo cuidarlo durante el viaje.</p>
+                </div>
+                
+                <div class="card">
+                    <i class="fas fa-map-marked-alt card-icon"></i>
+                    <h3>Pedí un viaje</h3>
+                    <p>Elegí entre traslado simple o traslado con espera hasta que termines tu consulta en el veterinario, peluquería, etc.</p>
+                </div>
+                
+                <div class="card">
+                    <i class="fas fa-car card-icon"></i>
+                    <h3>Sumate como conductor</h3>
+                    <p>¿Amás a los gatos y tenés auto? ¡Sumate como Michiconductor! Ganá dinero extra llevando gatitos a sus destinos con todo el cuidado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección Mi Gatitx -->
+    <section id="mi-gatitx" class="section">
+        <div class="container">
+            <h2>Mi Gatitx</h2>
+            <div class="form-container">
+                <div class="form-header">
+                    <i class="fas fa-cat form-header-icon"></i>
+                    <h3>Registro de Usuario</h3>
+                </div>
+                
+                <div class="form-group">
+                    <div class="form-row">
+                        <div class="form-column">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" id="nombre" placeholder="Ej: María">
+                        </div>
+                        <div class="form-column">
+                            <label for="apellido">Apellido</label>
+                            <input type="text" id="apellido" placeholder="Ej: González">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="form-row">
+                        <div class="form-column">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="Ej: maria@gmail.com">
+                        </div>
+                        <div class="form-column">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" placeholder="Ej: 11 1234-5678">
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>Tus Gatitxs</h3>
+                <div class="form-group">
+                    <div class="form-row">
+                        <div class="form-column">
+                            <label for="nombre-gato">Nombre del gato</label>
+                            <input type="text" id="nombre-gato" placeholder="Ej: Mishi">
+                        </div>
+                        <div class="form-column">
+                            <label for="edad-gato">Edad</label>
+                            <input type="number" id="edad-gato" placeholder="Ej: 3">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="temperamento">Temperamento</label>
+                    <select id="temperamento">
+                        <option value="">Seleccioná una opción</option>
+                        <option value="tranquilo">Tranquilo</option>
+                        <option value="jugueton">Juguetón</option>
+                        <option value="timido">Tímido</option>
+                        <option value="nervioso">Nervioso</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="necesidades">Necesidades especiales</label>
+                    <textarea id="necesidades" rows="3" placeholder="Ej: Tiene miedo a los autos, necesita transportadora especial..."></textarea>
+                </div>
+                
+                <button class="btn btn-primary" id="btn-guardar-gatitx" style="width: 100%;">
+                    <i class="fas fa-save"></i> Guardar información de mi gatitx
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección Viaje -->
+    <section id="viaje" class="section">
+        <div class="container">
+            <h2>Pedí un Viaje</h2>
+            
+            <div class="trip-options">
+                <div class="trip-option" id="option-traslado">
+                    <i class="fas fa-car-side trip-option-icon"></i>
+                    <h3>Traslado</h3>
+                    <p>Llevamos a tu gatitx desde un punto A a un punto B. Ideal para visitas al veterinario, peluquería o mudanzas.</p>
+                </div>
+                
+                <div class="trip-option" id="option-traslado-espera">
+                    <i class="fas fa-clock trip-option-icon"></i>
+                    <h3>Traslado con Espera</h3>
+                    <p>Trasladamos a tu minino y esperamos hasta que termines tu consulta. Después lo llevamos de vuelta a casa.</p>
+                </div>
+            </div>
+            
+            <div class="trip-details" id="traslado-details">
+                <h3>Detalles del Traslado</h3>
+                <div class="form-group">
+                    <div class="form-row">
+                        <div class="form-column">
+                            <label for="direccion-origen">Dirección de Origen</label>
+                            <input type="text" id="direccion-origen" placeholder="Ej: Av. Corrientes 1234, CABA">
+                        </div>
+                        <div class="form-column">
+                            <label for="direccion-destino">Dirección de Destino</label>
+                            <input type="text" id="direccion-destino" placeholder="Ej: Av. Santa Fe 567, CABA">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fecha-hora">Fecha y Hora del Viaje</label>
+                    <input type="datetime-local" id="fecha-hora">
+                </div>
+                
+                <div class="form-group">
+                    <label for="gato-seleccionado">¿Qué gatitx va a viajar?</label>
+                    <select id="gato-seleccionado">
+                        <option value="">Seleccioná un gatitx</option>
+                        <option value="mishi">Mishi</option>
+                        <option value="luna">Luna</option>
+                        <option value="simba">Simba</option>
+                    </select>
+                </div>
+                
+                <button class="btn btn-primary" id="btn-solicitar-traslado" style="width: 100%;">
+                    <i class="fas fa-paw"></i> Solicitar Traslado
+                </button>
+            </div>
+            
+            <div class="trip-details hidden" id="traslado-espera-details">
+                <h3>Detalles del Traslado con Espera</h3>
+                <div class="form-group">
+                    <div class="form-row">
+                        <div class="form-column">
+                            <label for="direccion-casa">Dirección de tu Casa</label>
+                            <input type="text" id="direccion-casa" placeholder="Ej: Av. Corrientes 1234, CABA">
+                        </div>
+                        <div class="form-column">
+                            <label for="direccion-consulta">Dirección de la Consulta</label>
+                            <input type="text" id="direccion-consulta" placeholder="Ej: Clínica Veterinaria Paws, Av. Santa Fe 567">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fecha-consulta">Fecha y Hora de la Consulta</label>
+                    <input type="datetime-local" id="fecha-consulta">
+                </div>
+                
+                <div class="form-group">
+                    <label for="tiempo-espera">Tiempo estimado de espera</label>
+                    <select id="tiempo-espera">
+                        <option value="30">30 minutos</option>
+                        <option value="60">1 hora</option>
+                        <option value="90">1 hora y media</option>
+                        <option value="120">2 horas</option>
+                    </select>
+                </div>
+                
+                <button class="btn btn-primary" id="btn-solicitar-traslado-espera" style="width: 100%;">
+                    <i class="fas fa-paw"></i> Solicitar Traslado con Espera
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección Michiconductor -->
+    <section id="michiconductor" class="section">
+        <div class="container">
+            <h2>¡Sumate como Michiconductor!</h2>
+            <div class="form-container">
+                <div class="form-header">
+                    <i class="fas fa-car form-header-icon"></i>
+                    <h3>Registro de Conductor</h3>
+                </div>
+                
+                <div class="form-group">
+                    <div class="form-row">
+                        <div class="form-column">
+                            <label for="conductor-nombre">Nombre</label>
+                            <input type="text" id="conductor-nombre" placeholder="Ej: Juan">
+                        </div>
+                        <div class="form-column">
+                            <label for="conductor-apellido">Apellido</label>
+                            <input type="text" id="conductor-apellido" placeholder="Ej: Pérez">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="form-row">
+                        <div class="form-column">
+                            <label for="conductor-email">Email</label>
+                            <input type="email" id="conductor-email" placeholder="Ej: juan@gmail.com">
+                        </div>
+                        <div class="form-column">
+                            <label for="conductor-telefono">Teléfono</label>
+                            <input type="tel" id="conductor-telefono" placeholder="Ej: 11 9876-5432">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="form-row">
+                        <div class="form-column">
+                            <label for="conductor-dni">DNI</label>
+                            <input type="text" id="conductor-dni" placeholder="Ej: 30.123.456">
+                        </div>
+                        <div class="form-column">
+                            <label for="conductor-fecha-nacimiento">Fecha de Nacimiento</label>
+                            <input type="date" id="conductor-fecha-nacimiento">
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>Información del Vehículo</h3>
+                <div class="form-group">
+                    <div class="form-row">
+                        <div class="form-column">
+                            <label for="vehiculo-marca">Marca del auto</label>
+                            <input type="text" id="vehiculo-marca" placeholder="Ej: Renault">
+                        </div>
+                        <div class="form-column">
+                            <label for="vehiculo-modelo">Modelo</label>
+                            <input type="text" id="vehiculo-modelo" placeholder="Ej: Clio">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="form-row">
+                        <div class="form-column">
+                            <label for="vehiculo-anio">Año</label>
+                            <input type="number" id="vehiculo-anio" placeholder="Ej: 2018" min="2000" max="2025">
+                        </div>
+                        <div class="form-column">
+                            <label for="vehiculo-patente">Patente</label>
+                            <input type="text" id="vehiculo-patente" placeholder="Ej: AB 123 CD">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="experiencia-gatos">¿Tenés experiencia con gatos?</label>
+                    <select id="experiencia-gatos">
+                        <option value="">Seleccioná una opción</option>
+                        <option value="mucha">Mucha, tengo/tuve gatos</option>
+                        <option value="alguna">Alguna, he cuidado gatos</option>
+                        <option value="poca">Poca, pero me encantan</option>
+                        <option value="ninguna">Ninguna, pero quiero aprender</option>
+                    </select>
+                </div>
+                
+                <h3>Equipamiento</h3>
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="equipamiento-transportadora">
+                        <label for="equipamiento-transportadora">¿Tenés transportadora para gatos?</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="equipamiento-bolsos">
+                        <label for="equipamiento-bolsos">¿Tenés bolsos de transporte?</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="equipamiento-cobija">
+                        <label for="equipamiento-cobija">¿Tenés cobijas para el viaje?</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="conductor-comentarios">Contanos por qué querés ser Michiconductor</label>
+                    <textarea id="conductor-comentarios" rows="3" placeholder="Ej: Amo a los gatos, tengo experiencia con mascotas y busco un ingreso extra..."></textarea>
+                </div>
+                
+                <button class="btn btn-secondary" id="btn-registrar-conductor" style="width: 100%;">
+                    <i class="fas fa-car"></i> Enviar solicitud de Michiconductor
+                </button>
+                
+                <p style="text-align: center; margin-top: var(--spacing-medium); font-size: 14px; color: var(--negro);">
+                    <i class="fas fa-info-circle"></i> Te contactaremos en 48 horas para coordinar una entrevista y capacitación.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="copyright">
+                <p>©2026 cat ride - Traslado de Gatitxs</p>
+            </div>
+            <div class="social-icons">
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navegación entre secciones
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos de navegación
+            const navInicio = document.getElementById('nav-inicio');
+            const navMiGatitx = document.getElementById('nav-mi-gatitx');
+            const navViaje = document.getElementById('nav-viaje');
+            const navMichiconductor = document.getElementById('nav-michiconductor');
+            
+            // Secciones
+            const inicioSection = document.getElementById('inicio');
+            const miGatitxSection = document.getElementById('mi-gatitx');
+            const viajeSection = document.getElementById('viaje');
+            const michiconductorSection = document.getElementById('michiconductor');
+            
+            // Función para cambiar sección activa
+            function cambiarSeccion(seccionId) {
+                // Remover clase active de todas las secciones y enlaces
+                [inicioSection, miGatitxSection, viajeSection, michiconductorSection].forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                [navInicio, navMiGatitx, navViaje, navMichiconductor].forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                
+                // Agregar clase active a la sección y enlace correspondiente
+                document.getElementById(seccionId).classList.add('active');
+                document.getElementById(`nav-${seccionId}`).classList.add('active');
+            }
+            
+            // Event listeners para navegación
+            navInicio.addEventListener('click', function(e) {
+                e.preventDefault();
+                cambiarSeccion('inicio');
+            });
+            
+            navMiGatitx.addEventListener('click', function(e) {
+                e.preventDefault();
+                cambiarSeccion('mi-gatitx');
+            });
+            
+            navViaje.addEventListener('click', function(e) {
+                e.preventDefault();
+                cambiarSeccion('viaje');
+            });
+            
+            navMichiconductor.addEventListener('click', function(e) {
+                e.preventDefault();
+                cambiarSeccion('michiconductor');
+            });
+            
+            // Botones de registro en la sección inicio
+            document.getElementById('btn-registro-usuario').addEventListener('click', function() {
+                cambiarSeccion('mi-gatitx');
+            });
+            
+            document.getElementById('btn-registro-conductor').addEventListener('click', function() {
+                cambiarSeccion('michiconductor');
+            });
+            
+            // Selección de tipo de viaje
+            const optionTraslado = document.getElementById('option-traslado');
+            const optionTrasladoEspera = document.getElementById('option-traslado-espera');
+            const detallesTraslado = document.getElementById('traslado-details');
+            const detallesTrasladoEspera = document.getElementById('traslado-espera-details');
+            
+            optionTraslado.addEventListener('click', function() {
+                optionTraslado.classList.add('selected');
+                optionTrasladoEspera.classList.remove('selected');
+                detallesTraslado.classList.remove('hidden');
+                detallesTrasladoEspera.classList.add('hidden');
+            });
+            
+            optionTrasladoEspera.addEventListener('click', function() {
+                optionTrasladoEspera.classList.add('selected');
+                optionTraslado.classList.remove('selected');
+                detallesTrasladoEspera.classList.remove('hidden');
+                detallesTraslado.classList.add('hidden');
+            });
+            
+            // Seleccionar traslado simple por defecto
+            optionTraslado.classList.add('selected');
+            
+            // Guardar información de gatitx
+            document.getElementById('btn-guardar-gatitx').addEventListener('click', function() {
+                const nombreGato = document.getElementById('nombre-gato').value;
+                
+                if (nombreGato) {
+                    alert(`¡Genial! Guardamos la información de ${nombreGato}. Ahora ya podés pedir un viaje.`);
+                    // Agregar el gato a la lista de selección en la sección viaje
+                    const selectGato = document.getElementById('gato-seleccionado');
+                    const nuevaOpcion = document.createElement('option');
+                    nuevaOpcion.value = nombreGato.toLowerCase();
+                    nuevaOpcion.textContent = nombreGato;
+                    selectGato.appendChild(nuevaOpcion);
+                    
+                    // Limpiar formulario
+                    document.getElementById('nombre-gato').value = '';
+                    document.getElementById('edad-gato').value = '';
+                    document.getElementById('temperamento').value = '';
+                    document.getElementById('necesidades').value = '';
+                } else {
+                    alert('Por favor, completá al menos el nombre de tu gatitx.');
+                }
+            });
+            
+            // Solicitar traslado
+            document.getElementById('btn-solicitar-traslado').addEventListener('click', function() {
+                const gatoSeleccionado = document.getElementById('gato-seleccionado').value;
+                const direccionOrigen = document.getElementById('direccion-origen').value;
+                const direccionDestino = document.getElementById('direccion-destino').value;
+                
+                if (gatoSeleccionado && direccionOrigen && direccionDestino) {
+                    alert(`¡Perfecto! Solicitaste un traslado para ${gatoSeleccionado}. En unos minutos un michiconductor confirmará tu viaje.`);
+                    
+                    // Limpiar formulario
+                    document.getElementById('direccion-origen').value = '';
+                    document.getElementById('direccion-destino').value = '';
+                    document.getElementById('fecha-hora').value = '';
+                    document.getElementById('gato-seleccionado').value = '';
+                } else {
+                    alert('Che, por favor completá todos los datos del traslado.');
+                }
+            });
+            
+            // Solicitar traslado con espera
+            document.getElementById('btn-solicitar-traslado-espera').addEventListener('click', function() {
+                const direccionCasa = document.getElementById('direccion-casa').value;
+                const direccionConsulta = document.getElementById('direccion-consulta').value;
+                
+                if (direccionCasa && direccionConsulta) {
+                    alert('¡Listo! Solicitaste un traslado con espera. Te vamos a avisar cuando el michiconductor esté en camino.');
+                    
+                    // Limpiar formulario
+                    document.getElementById('direccion-casa').value = '';
+                    document.getElementById('direccion-consulta').value = '';
+                    document.getElementById('fecha-consulta').value = '';
+                    document.getElementById('tiempo-espera').value = '30';
+                } else {
+                    alert('Che, por favor completá todas las direcciones.');
+                }
+            });
+            
+            // Registrar conductor (Michiconductor)
+            document.getElementById('btn-registrar-conductor').addEventListener('click', function() {
+                const conductorNombre = document.getElementById('conductor-nombre').value;
+                const conductorEmail = document.getElementById('conductor-email').value;
+                const vehiculoMarca = document.getElementById('vehiculo-marca').value;
+                
+                if (conductorNombre && conductorEmail && vehiculoMarca) {
+                    alert(`¡Excelente ${conductorNombre}! Recibimos tu solicitud para ser michiconductor. Te vamos a contactar en las próximas 48 horas para coordinar la capacitación. ¡Gracias por tu interés!`);
+                    
+                    // Limpiar formulario (opcional)
+                    document.getElementById('conductor-nombre').value = '';
+                    document.getElementById('conductor-apellido').value = '';
+                    document.getElementById('conductor-email').value = '';
+                    document.getElementById('conductor-telefono').value = '';
+                    document.getElementById('conductor-dni').value = '';
+                    document.getElementById('conductor-fecha-nacimiento').value = '';
+                    document.getElementById('vehiculo-marca').value = '';
+                    document.getElementById('vehiculo-modelo').value = '';
+                    document.getElementById('vehiculo-anio').value = '';
+                    document.getElementById('vehiculo-patente').value = '';
+                    document.getElementById('experiencia-gatos').value = '';
+                    document.getElementById('equipamiento-transportadora').checked = false;
+                    document.getElementById('equipamiento-bolsos').checked = false;
+                    document.getElementById('equipamiento-cobija').checked = false;
+                    document.getElementById('conductor-comentarios').value = '';
+                } else {
+                    alert('Por favor, completá al menos tu nombre, email y marca del auto para registrarte como michiconductor.');
+                }
+            });
+            
+            // Establecer fecha y hora mínima para los inputs de fecha
+            const now = new Date();
+            const nowString = now.toISOString().slice(0, 16);
+            document.getElementById('fecha-hora').min = nowString;
+            document.getElementById('fecha-consulta').min = nowString;
+            
+            // Establecer fecha máxima para fecha de nacimiento (18 años atrás)
+            const fechaNacimiento = document.getElementById('conductor-fecha-nacimiento');
+            const hoy = new Date();
+            const hace18Anios = new Date(hoy.getFullYear() - 18, hoy.getMonth(), hoy.getDate());
+            fechaNacimiento.max = hace18Anios.toISOString().split('T')[0];
+        });
+    </script>
+</body>
+</html>
